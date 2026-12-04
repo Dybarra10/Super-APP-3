@@ -1,0 +1,538 @@
+index.html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#D7141F">
+  <meta name="description" content="3B Súper App · Tu despensa inteligente, ahora en tu celular. Prototipo académico de Tiendas 3B.">
+  <title>Tiendas 3B · Súper App</title>
+  <link rel="icon" type="image/png" href="images/logo-3b.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- ENCABEZADO -->
+  <header class="topbar" id="inicio">
+    <a class="brand" href="#inicio" aria-label="Tiendas 3B, inicio">
+      <img src="images/logo-3b.png" alt="Logo Tiendas 3B" class="brand__logo">
+      <span class="brand__text">3B <strong>Súper App</strong></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navegación principal">
+      <a href="#modulos">Módulos</a>
+      <a href="#app">Mi app</a>
+      <a href="#ahorro">Ahorro</a>
+      <a href="#mercadopago">Mercado Pago</a>
+      <a href="#referidos">Referidos</a>
+      <a href="#resultados">Resultados</a>
+    </nav>
+    <div class="topbar__right">
+      <button class="userchip" id="userChip" type="button">Ingresar</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="hero">
+      <img src="images/tiendas-3b-pasillo.png" alt="Pasillo de una tienda 3B con productos de despensa" class="hero__bg">
+      <div class="hero__overlay"></div>
+      <div class="container hero__content">
+        <span class="chip chip--light">#DespensaInteligente</span>
+        <h1>Tu despensa inteligente, <em>ahora en tu celular.</em></h1>
+        <p>Surte tu despensa, paga tus servicios y recarga en un solo lugar. Ahorra tiempo y dinero sin complicarte.</p>
+        <div class="hero__cta">
+          <button type="button" class="btn btn--primary" id="btnDescargar">Descargar y registrarme</button>
+          <button type="button" class="btn btn--ghost" id="btnHablar">Hablar con 3B Asistente</button>
+        </div>
+        <ul class="hero__trust">
+          <li>📱 Registro solo con tu celular</li>
+          <li>🔒 Tus datos protegidos</li>
+          <li>💸 Cupón de bienvenida</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BIENVENIDA / CUPÓN -->
+    <section class="container welcome" id="registro">
+      <div class="coupon">
+        <div class="coupon__left"><img src="images/logo-3b.png" alt="" class="coupon__logo"></div>
+        <div class="coupon__body">
+          <p class="coupon__label" id="greeting">Hola 👋 Tu despensa inteligente te espera</p>
+          <h2>Tu cupón de bienvenida</h2>
+          <p>$30 de descuento en tu primera compra de despensa (compra mínima de $30).</p>
+        </div>
+        <div class="coupon__code">
+          <span>Código</span>
+          <strong id="couponCode">BIENVENIDA3B</strong>
+          <button type="button" class="btn btn--small" id="copyCoupon">Copiar</button>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step"><span class="step__n">1</span><h3>Descarga</h3><p>Instala la app desde Google Play o App Store. Es ligera y pide permisos mínimos.</p></div>
+        <div class="step"><span class="step__n">2</span><h3>Regístrate</h3><p>Solo con tu número celular de 10 dígitos. Sin formularios largos.</p></div>
+        <div class="step"><span class="step__n">3</span><h3>Haz tu primera compra</h3><p>Despensa, recarga o pago de servicio. Paga con monedero, Mercado Pago o efectivo.</p></div>
+      </div>
+    </section>
+
+    <!-- MÓDULOS -->
+    <section class="section" id="modulos">
+      <div class="container">
+        <header class="section__head">
+          <span class="chip">Súper app</span>
+          <h2>Una sola app, tres módulos</h2>
+          <p>Úsalos todos: entre más módulos uses, más te rinde tu quincena.</p>
+        </header>
+        <div class="cards">
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">🛒</div>
+            <h3>Despensa</h3>
+            <p>Arma tu canasta con precios claros y compara cuánto ahorras frente a la marca líder.</p>
+            <ul><li>Búsqueda y filtros por categoría</li><li>Cupón y bonificación aplicados al pagar</li></ul>
+            <button type="button" class="btn btn--small btn--block" data-go="despensa">Abrir despensa</button>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">🧾</div>
+            <h3>Pagos y recargas</h3>
+            <p>Paga tu luz, agua, gas o internet y recarga tu celular sin hacer fila.</p>
+            <ul><li>Validación de referencia y monto</li><li>Código para pagar en efectivo en tienda</li></ul>
+            <button type="button" class="btn btn--small btn--block" data-go="pagos">Abrir pagos</button>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">💸</div>
+            <h3>Envíos y monedero</h3>
+            <p>Manda dinero a otro celular, acumula puntos y consulta tus movimientos.</p>
+            <ul><li>500 puntos = $25 en tu monedero</li><li>Historial claro, sin letras chiquitas</li></ul>
+            <button type="button" class="btn btn--small btn--block" data-go="envios">Abrir envíos</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MI APP -->
+    <section class="section section--soft" id="app" aria-labelledby="appTitle">
+      <div class="container">
+        <header class="section__head">
+          <span class="chip">Mi 3B Súper App</span>
+          <h2 id="appTitle">Tu app, en acción</h2>
+          <p id="appSub">Regístrate para usar la despensa, los pagos, los envíos y tu monedero. Todo es una simulación con fines académicos.</p>
+        </header>
+
+        <div class="locked" id="appLocked">
+          <div class="locked__icon" aria-hidden="true">🔐</div>
+          <h3>Crea tu cuenta para entrar</h3>
+          <p>Solo necesitas tu nombre y tu celular. Te damos $500 de saldo de demostración.</p>
+          <button type="button" class="btn btn--primary" data-open-register>Registrarme</button>
+        </div>
+
+        <div id="appMain" hidden>
+          <div class="apptabs" role="tablist" aria-label="Módulos de la app" id="appTabs">
+            <button type="button" role="tab" id="tab-resumen" aria-controls="panel-resumen" aria-selected="true" data-tab="resumen">🏠 Resumen</button>
+            <button type="button" role="tab" id="tab-despensa" aria-controls="panel-despensa" aria-selected="false" tabindex="-1" data-tab="despensa">🛒 Despensa</button>
+            <button type="button" role="tab" id="tab-pagos" aria-controls="panel-pagos" aria-selected="false" tabindex="-1" data-tab="pagos">🧾 Pagos y recargas</button>
+            <button type="button" role="tab" id="tab-envios" aria-controls="panel-envios" aria-selected="false" tabindex="-1" data-tab="envios">💸 Envíos</button>
+            <button type="button" role="tab" id="tab-monedero" aria-controls="panel-monedero" aria-selected="false" tabindex="-1" data-tab="monedero">👛 Monedero y puntos</button>
+          </div>
+
+          <!-- Resumen -->
+          <div role="tabpanel" id="panel-resumen" aria-labelledby="tab-resumen" class="tabpanel" tabindex="0">
+            <div class="stats">
+              <div class="stat"><span>Saldo del monedero</span><strong id="resSaldo">$0.00</strong></div>
+              <div class="stat"><span>Puntos</span><strong id="resPuntos">0</strong><small id="resPuntosVal">≈ $0 en canje</small></div>
+              <div class="stat"><span>Ahorro de la quincena</span><strong id="resAhorro">$0.00</strong><small id="resMeta">Meta $150</small></div>
+              <div class="stat"><span>Módulos usados</span><strong id="resModN">0 de 3</strong><small id="resModulos"></small></div>
+            </div>
+            <div class="progress" role="progressbar" aria-label="Avance de tu meta quincenal de ahorro" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="resBarWrap">
+              <div class="progress__fill" id="resBar"></div>
+            </div>
+            <div class="grid2 mt">
+              <div class="panel">
+                <h3>Pagos pendientes en tienda</h3>
+                <div id="resPend" class="list"></div>
+              </div>
+              <div class="panel">
+                <h3>Últimos movimientos</h3>
+                <div id="resRecientes" class="list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Despensa -->
+          <div role="tabpanel" id="panel-despensa" aria-labelledby="tab-despensa" class="tabpanel" tabindex="0" hidden>
+            <div class="shop">
+              <div class="shop__catalog">
+                <div class="field field--search">
+                  <label for="pSearch" class="sr">Buscar producto</label>
+                  <input type="search" id="pSearch" placeholder="Buscar: arroz, leche, jabón…" autocomplete="off">
+                </div>
+                <div class="pills" id="pCats" role="group" aria-label="Filtrar por categoría"></div>
+                <p class="muted" id="pCount" aria-live="polite"></p>
+                <div class="pgrid" id="pGrid"></div>
+                <p class="note">Precios y “marca líder” ilustrativos del prototipo.</p>
+              </div>
+              <aside class="cart" aria-label="Tu canasta">
+                <h3>Tu canasta <span class="badge-n" id="cartCount">0</span></h3>
+                <div id="cartLines" class="cart__lines"></div>
+                <form id="cuponForm" class="cupon-form" novalidate>
+                  <label for="cuponInput" class="sr">Código de cupón</label>
+                  <input type="text" id="cuponInput" placeholder="Cupón (BIENVENIDA3B)" autocomplete="off" maxlength="20">
+                  <button type="submit" class="btn btn--small">Aplicar</button>
+                </form>
+                <p class="msg-line" id="cuponMsg" role="status"></p>
+                <div class="field">
+                  <label for="payMethod">Forma de pago</label>
+                  <select id="payMethod">
+                    <option value="monedero">Monedero 3B</option>
+                    <option value="mp">Mercado Pago</option>
+                    <option value="efectivo">Efectivo en tienda (código)</option>
+                  </select>
+                </div>
+                <p class="msg-line msg-line--warn" id="mpWarn" hidden>Primero vincula tu cuenta de Mercado Pago. <button type="button" class="linklike" id="mpWarnBtn">Vincular ahora</button></p>
+                <dl class="totals" id="cartTotals"></dl>
+                <button type="button" class="btn btn--primary btn--block" id="btnPagarCompra">Pagar</button>
+                <button type="button" class="linklike" id="btnVaciar">Vaciar canasta</button>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Pagos y recargas -->
+          <div role="tabpanel" id="panel-pagos" aria-labelledby="tab-pagos" class="tabpanel" tabindex="0" hidden>
+            <div class="grid2">
+              <form class="panel form" id="svcForm" novalidate>
+                <h3>🧾 Pagar un servicio</h3>
+                <div class="field"><label for="svcTipo">Servicio</label>
+                  <select id="svcTipo">
+                    <option>Luz</option><option>Agua</option><option>Gas natural</option><option>Internet</option><option>Teléfono fijo</option>
+                  </select></div>
+                <div class="field"><label for="svcRef">Número de referencia</label>
+                  <input id="svcRef" inputmode="numeric" autocomplete="off" placeholder="8 a 22 dígitos" aria-describedby="errSvcRef">
+                  <p class="err" id="errSvcRef" role="alert"></p></div>
+                <div class="field"><label for="svcMonto">Monto a pagar (MXN)</label>
+                  <input id="svcMonto" type="number" inputmode="decimal" min="20" max="5000" step="0.01" placeholder="Entre $20 y $5,000" aria-describedby="errSvcMonto">
+                  <p class="err" id="errSvcMonto" role="alert"></p></div>
+                <div class="field"><label for="svcMetodo">Forma de pago</label>
+                  <select id="svcMetodo"><option value="monedero">Monedero 3B</option><option value="efectivo">Efectivo en tienda (código)</option></select></div>
+                <button type="submit" class="btn btn--primary btn--block">Pagar servicio</button>
+              </form>
+
+              <form class="panel form" id="recForm" novalidate>
+                <h3>📲 Recargar celular</h3>
+                <div class="field"><label for="recOp">Compañía</label>
+                  <select id="recOp"><option>Telcel</option><option>AT&amp;T</option><option>Movistar</option><option>Bait</option><option>Unefon</option></select></div>
+                <div class="field"><label for="recCel">Celular a recargar</label>
+                  <input id="recCel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="10 dígitos" aria-describedby="errRecCel">
+                  <p class="err" id="errRecCel" role="alert"></p></div>
+                <div class="field"><label for="recMonto">Monto</label>
+                  <select id="recMonto"><option>20</option><option>30</option><option selected>50</option><option>100</option><option>200</option><option>300</option><option>500</option></select></div>
+                <div class="field"><label for="recMetodo">Forma de pago</label>
+                  <select id="recMetodo"><option value="monedero">Monedero 3B</option><option value="efectivo">Efectivo en tienda (código)</option></select></div>
+                <button type="submit" class="btn btn--primary btn--block">Recargar</button>
+              </form>
+            </div>
+            <p class="note">Operaciones simuladas: no se realiza ningún cargo ni pago real.</p>
+          </div>
+
+          <!-- Envíos -->
+          <div role="tabpanel" id="panel-envios" aria-labelledby="tab-envios" class="tabpanel" tabindex="0" hidden>
+            <div class="grid2">
+              <form class="panel form" id="envForm" novalidate>
+                <h3>💸 Enviar dinero</h3>
+                <div class="field"><label for="envCel">Celular de quien recibe</label>
+                  <input id="envCel" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="10 dígitos" aria-describedby="errEnvCel">
+                  <p class="err" id="errEnvCel" role="alert"></p></div>
+                <div class="field"><label for="envMonto">Monto (MXN)</label>
+                  <input id="envMonto" type="number" inputmode="decimal" min="10" max="3000" step="0.01" placeholder="Entre $10 y $3,000" aria-describedby="errEnvMonto">
+                  <p class="err" id="errEnvMonto" role="alert"></p></div>
+                <div class="field"><label for="envConcepto">Concepto (opcional)</label>
+                  <input id="envConcepto" maxlength="40" placeholder="Ej. Para la despensa"></div>
+                <div class="field"><label for="envMetodo">Origen del dinero</label>
+                  <select id="envMetodo"><option value="monedero">Monedero 3B</option><option value="efectivo">Efectivo en tienda (código)</option></select></div>
+                <button type="submit" class="btn btn--primary btn--block">Enviar</button>
+              </form>
+              <div class="panel">
+                <h3>Contactos recientes</h3>
+                <div id="envContactos" class="pills"></div>
+                <p class="muted" id="envContactosVacio">Aún no has enviado dinero. Tus destinatarios aparecerán aquí.</p>
+                <h3 class="mt">Cómo funciona</h3>
+                <ul class="plain">
+                  <li>Con monedero, el envío se descuenta al instante.</li>
+                  <li>Con efectivo, recibes un código para pagar en caja.</li>
+                  <li>No puedes enviarte dinero a tu mismo número.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Monedero -->
+          <div role="tabpanel" id="panel-monedero" aria-labelledby="tab-monedero" class="tabpanel" tabindex="0" hidden>
+            <div class="stats">
+              <div class="stat"><span>Saldo</span><strong id="monSaldo">$0.00</strong></div>
+              <div class="stat"><span>Puntos</span><strong id="monPuntos">0</strong><small>1 punto por cada $10 pagados</small></div>
+              <div class="stat stat--action">
+                <span>Canje</span><strong>500 pts = $25</strong>
+                <button type="button" class="btn btn--small" id="btnCanje">Canjear 500 puntos</button>
+              </div>
+            </div>
+            <div class="grid2 mt">
+              <form class="panel form" id="cargaForm" novalidate>
+                <h3>➕ Cargar monedero</h3>
+                <div class="field"><label for="cargaMonto">Monto (MXN)</label>
+                  <input id="cargaMonto" type="number" inputmode="decimal" min="20" max="5000" step="1" placeholder="Entre $20 y $5,000" aria-describedby="errCarga">
+                  <p class="err" id="errCarga" role="alert"></p></div>
+                <div class="field"><label for="cargaMetodo">Forma de carga</label>
+                  <select id="cargaMetodo"><option value="efectivo">Efectivo en tienda (código)</option><option value="mp">Mercado Pago (inmediato)</option></select></div>
+                <button type="submit" class="btn btn--primary btn--block">Cargar</button>
+              </form>
+              <div class="panel">
+                <h3>Códigos pendientes de pago</h3>
+                <div id="monPend" class="list"></div>
+              </div>
+            </div>
+            <div class="panel mt">
+              <h3>Movimientos</h3>
+              <div id="monMovs" class="list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AHORRO QUINCENAL -->
+    <section class="section" id="ahorro">
+      <div class="container split">
+        <div>
+          <span class="chip">Tu quincena rinde más</span>
+          <h2>Calcula tu ahorro quincenal</h2>
+          <p>Mueve los controles con lo que gastas. El cálculo es ilustrativo y puedes usarlo como tu meta de la quincena.</p>
+          <label class="slider" for="gasto">
+            <span>Gasto quincenal en despensa: <strong id="gastoVal">$1,500</strong></span>
+            <input type="range" id="gasto" min="300" max="5000" step="100" value="1500">
+          </label>
+          <label class="slider" for="servicios">
+            <span>Pagos de servicios al mes: <strong id="serviciosVal">2</strong></span>
+            <input type="range" id="servicios" min="0" max="6" step="1" value="2">
+          </label>
+        </div>
+        <div class="savings">
+          <p>Ahorro estimado al mes</p>
+          <strong class="savings__num" id="ahorroMes" aria-live="polite">$0</strong>
+          <small>Supuestos ilustrativos: 6% de ahorro promedio en despensa + $15 de tiempo/traslado evitado por servicio pagado en la app. No es una promesa comercial.</small>
+          <button type="button" class="btn btn--primary" id="btnUsarMeta">Usar como mi meta quincenal</button>
+          <div class="meta" id="metaBox" hidden>
+            <label for="metaInput">Mi meta de ahorro quincenal (MXN)</label>
+            <div class="meta__row">
+              <input id="metaInput" type="number" min="20" max="2000" step="10" inputmode="numeric">
+              <button type="button" class="btn btn--small" id="btnGuardarMeta">Guardar</button>
+            </div>
+            <div class="progress" role="progressbar" aria-label="Avance de tu meta quincenal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="metaBarWrap"><div class="progress__fill" id="metaBar"></div></div>
+            <p class="muted" id="metaTxt"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MERCADO PAGO -->
+    <section class="section section--soft" id="mercadopago">
+      <div class="container mp">
+        <div class="mp__text">
+          <span class="chip">Alianza 3B × Mercado Pago</span>
+          <h2>Tu despensa, pagada fácil y segura</h2>
+          <p>Con Mercado Pago recibes <strong>$40 de bonificación</strong> en compras de despensa desde <strong>$300</strong>. Pruébalo aquí:</p>
+          <div class="mp__sim">
+            <label for="mpMonto">Total de tu compra (MXN)</label>
+            <input id="mpMonto" type="number" min="0" max="10000" step="10" value="350" inputmode="numeric">
+            <div class="mp__out" id="mpOut" aria-live="polite"></div>
+            <div class="mp__link">
+              <button type="button" class="btn btn--primary" id="btnMpLink">Vincular Mercado Pago (simulado)</button>
+              <span class="muted" id="mpStatus">Sin vincular</span>
+            </div>
+          </div>
+          <ul class="checks">
+            <li>Opciones de pago de baja fricción</li>
+            <li>Sin compartir datos de tarjeta en cada compra</li>
+            <li>Escanea el QR en tu tienda 3B y llévate <strong>$30</strong> en tu primera compra</li>
+          </ul>
+        </div>
+        <div class="phone" aria-hidden="true">
+          <div class="phone__screen">
+            <div class="phone__bar"></div>
+            <p class="phone__small">Tu compra</p>
+            <p class="phone__big">$320.00</p>
+            <div class="phone__row"><span>Bonificación Mercado Pago</span><b>-$40.00</b></div>
+            <div class="phone__row"><span>Cupón BIENVENIDA3B</span><b>-$30.00</b></div>
+            <div class="phone__pay">Pagar $250.00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERIDOS -->
+    <section class="section section--red" id="referidos">
+      <div class="container center">
+        <h2>Recomienda y gana puntos</h2>
+        <p>Invita a una vecina de tu colonia. Cuando haga su primera transacción, ambas ganan 100 puntos en su monedero 3B.</p>
+        <div id="refLocked">
+          <button type="button" class="btn btn--white" data-open-register>Regístrate para obtener tu código</button>
+        </div>
+        <div id="refMain" hidden>
+          <p class="refcode">Tu código: <strong id="refCode">—</strong> <button type="button" class="btn btn--white btn--small" id="copyRefCode">Copiar código</button></p>
+          <div class="share">
+            <input type="text" id="refLink" value="" readonly aria-label="Tu enlace de referido">
+            <button type="button" class="btn btn--white" id="copyRef">Copiar enlace</button>
+          </div>
+          <p class="refcount"><strong id="refCount">0</strong> referidas con primera transacción</p>
+          <button type="button" class="btn btn--ghost btn--small" id="btnSimRef">Simular que una vecina hizo su primera transacción</button>
+        </div>
+        <small>Los referidos son una simulación: en una app real se validarían en el servidor.</small>
+      </div>
+    </section>
+
+    <!-- RESULTADOS DE CAMPAÑA -->
+    <section class="section" id="resultados">
+      <div class="container">
+        <header class="section__head">
+          <span class="chip">Fase 3 · Análisis</span>
+          <h2>Resultados de los primeros 90 días</h2>
+          <p>Datos <strong>ficticios</strong> generados con IA con fines académicos (Entregable 3).</p>
+        </header>
+
+        <div class="kpis" id="kpis"></div>
+
+        <div class="grid2">
+          <div class="panel">
+            <h3>Embudo de la campaña</h3>
+            <div id="funnel" class="bars"></div>
+          </div>
+          <div class="panel">
+            <div class="panel__head">
+              <h3 id="channelTitle">Descargas por canal</h3>
+              <div class="tabs" role="group" aria-label="Métrica por canal" id="channelTabs">
+                <button type="button" class="tab is-active" data-metric="descargas" aria-pressed="true">Descargas</button>
+                <button type="button" class="tab" data-metric="costo" aria-pressed="false">Costo 1.ª trans.</button>
+                <button type="button" class="tab" data-metric="activacion" aria-pressed="false">Activación</button>
+                <button type="button" class="tab" data-metric="retencion" aria-pressed="false">Retención</button>
+              </div>
+            </div>
+            <div id="channels" class="bars"></div>
+          </div>
+        </div>
+
+        <div class="panel mt">
+          <h3>Comparativo por canal</h3>
+          <p class="muted">Haz clic en un encabezado para ordenar.</p>
+          <div class="tablewrap">
+            <table class="table" id="chanTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="insights">
+          <article><b>Volumen ≠ calidad.</b> Instagram trae más descargas; Mercado Pago logra la mejor activación entre canales con volumen (62.7%).</article>
+          <article><b>Correo pequeño pero eficiente.</b> 5.6% de descargas, pero el menor costo por primera transacción ($11.66).</article>
+          <article><b>Dónde se pierde gente.</b> Solo 28 de cada 100 visitas a la ficha terminan en descarga: ahí está la mejora.</article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACIDAD -->
+    <section class="section section--soft" id="privacidad">
+      <div class="container privacy">
+        <div class="privacy__icon" aria-hidden="true">🔒</div>
+        <div>
+          <h2>Tu privacidad primero</h2>
+          <p>Pedimos solo tu nombre y tu número celular, con permisos mínimos. Tus datos se usan con tu consentimiento. En este prototipo todo se guarda únicamente en tu navegador (no se envía a ningún servidor) y puedes borrarlo con “Reiniciar demostración”.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__in">
+      <div class="footer__brand">
+        <img src="images/logo-3b.png" alt="Logo Tiendas 3B">
+        <p>Tiendas 3B · 3B Súper App</p>
+      </div>
+      <p class="footer__note">Prototipo académico de la materia Consumidor digital (EBC). Caso de estudio sin fines comerciales; todas las cifras, saldos y operaciones son ficticias. Elaborado por Juan Pablo Barreto López y Diego David Martínez.</p>
+      <button type="button" class="btn btn--ghost btn--small" id="btnReset">Reiniciar demostración</button>
+    </div>
+  </footer>
+
+  <!-- REGISTRO -->
+  <dialog id="regDialog" aria-labelledby="regTitle">
+    <form id="regForm" novalidate>
+      <button type="button" class="dlg-close" data-close aria-label="Cerrar">✕</button>
+      <img src="images/logo-3b.png" alt="" class="dlg-logo">
+      <h2 id="regTitle">Crea tu cuenta 3B</h2>
+      <p class="muted">Solo con tu celular. Te damos $500 de saldo de demostración y tu cupón BIENVENIDA3B.</p>
+
+      <div class="field"><label for="regNombre">Nombre</label>
+        <input id="regNombre" autocomplete="given-name" maxlength="40" placeholder="Ej. Daniela" aria-describedby="errNombre">
+        <p class="err" id="errNombre" role="alert"></p></div>
+      <div class="field"><label for="regCel">Celular (10 dígitos)</label>
+        <input id="regCel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="55 1234 5678" aria-describedby="errCel">
+        <p class="err" id="errCel" role="alert"></p></div>
+      <div class="field"><label for="regRef">Código de quien te invitó (opcional)</label>
+        <input id="regRef" maxlength="8" autocomplete="off" placeholder="Ej. DANI482" aria-describedby="errRef">
+        <p class="err" id="errRef" role="alert"></p></div>
+      <div class="field field--check">
+        <label class="check"><input type="checkbox" id="regPriv" aria-describedby="errPriv"> <span>Acepto el aviso de privacidad y el uso de mis datos para operar la app.</span></label>
+        <p class="err" id="errPriv" role="alert"></p>
+      </div>
+      <details class="aviso"><summary>Leer resumen del aviso de privacidad</summary>
+        <p>Usamos tu nombre y celular solo para crear tu cuenta y operar la app. No pedimos datos de tarjeta. En esta demostración tus datos se guardan solo en este navegador y puedes borrarlos desde “Reiniciar demostración”.</p>
+      </details>
+      <button type="submit" class="btn btn--primary btn--block">Crear mi cuenta</button>
+    </form>
+  </dialog>
+
+  <!-- CÓDIGO DE PAGO EN EFECTIVO -->
+  <dialog id="codeDialog" aria-labelledby="codeTitle">
+    <div class="codebox">
+      <button type="button" class="dlg-close" data-close aria-label="Cerrar">✕</button>
+      <h2 id="codeTitle">Tu código de pago</h2>
+      <p class="muted" id="codeDesc"></p>
+      <p class="codebox__code" id="codeValue">3B-000000</p>
+      <p class="codebox__amount" id="codeAmount"></p>
+      <p class="muted">Preséntalo en caja de cualquier tienda 3B. En esta demostración puedes simular el pago desde “Monedero y puntos”.</p>
+      <div class="codebox__btns">
+        <button type="button" class="btn btn--small" id="codeCopy">Copiar código</button>
+        <button type="button" class="btn btn--primary btn--small" id="codeSim">Simular pago en tienda</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- CHATBOT -->
+  <button class="chat-fab" id="chatFab" type="button" aria-label="Abrir chat con 3B Asistente" aria-expanded="false" aria-controls="chat">
+    <span class="chat-fab__badge" id="chatBadge">1</span>
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.94 2 10.8c0 2.6 1.3 4.93 3.38 6.53L4.5 22l4.3-2.2c1.04.28 2.1.42 3.2.42 5.52 0 10-3.94 10-8.8S17.52 2 12 2z"/></svg>
+  </button>
+
+  <section class="chat" id="chat" aria-label="Chat con 3B Asistente" hidden>
+    <header class="chat__head">
+      <img src="images/logo-3b.png" alt="" class="chat__avatar">
+      <div>
+        <strong>3B Asistente</strong>
+        <span><i class="dot"></i> Responde en un momento</span>
+      </div>
+      <button class="chat__close" id="chatClose" type="button" aria-label="Cerrar chat">✕</button>
+    </header>
+    <div class="chat__log" id="chatLog" role="log" aria-live="polite"></div>
+    <div class="chat__chips" id="chatChips"></div>
+    <form class="chat__form" id="chatForm" autocomplete="off">
+      <input type="text" id="chatInput" placeholder="Escribe tu pregunta…" aria-label="Escribe tu pregunta" maxlength="200">
+      <button type="submit" aria-label="Enviar">➤</button>
+    </form>
+    <p class="chat__foot">Asistente automático de prototipo. No compartas datos de pago aquí.</p>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
